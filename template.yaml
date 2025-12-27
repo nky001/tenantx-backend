@@ -2,6 +2,12 @@ AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: TenantX Multi-Tenant Backend API
 
+Metadata:
+  AWS::ServerlessRepo::Application:
+    Name: tenantx-backend
+    Description: Multi-tenant task management backend
+    Author: nky001
+
 Globals:
   Function:
     Timeout: 30
@@ -26,7 +32,6 @@ Resources:
     Properties:
       FunctionName: !Sub tenantx-api-${Stage}
       PackageType: Image
-      ImageUri: tenantx-backend:latest
       MemorySize: 1024
       Timeout: 30
       Policies:

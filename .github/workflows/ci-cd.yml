@@ -133,19 +133,15 @@ jobs:
 
     - name: Deploy with SAM
       run: |
-        # Update SAM template with image URI
-        sed -i "s|ImageUri:.*|ImageUri: ${IMAGE_URI}|g" template.yaml
-
         # Deploy with SAM
         sam deploy \
           --template-file template.yaml \
           --stack-name tenantx-backend-${{ github.event.repository.name }} \
           --capabilities CAPABILITY_IAM \
           --resolve-s3 \
+          --resolve-image-repos \
           --no-confirm-changeset \
-          --parameter-overrides \
-            Stage=prod \
-            ImageUri=${IMAGE_URI}
+          --parameter-overrides Stage=prod
 
     - name: Run integration tests
       run: |
