@@ -135,15 +135,14 @@ jobs:
       env:
         ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
       run: |
-        # Deploy with SAM
+        # Deploy with SAM using the pushed image
         sam deploy \
           --template-file template.yaml \
           --stack-name tenantx-backend-${{ github.event.repository.name }} \
           --capabilities CAPABILITY_IAM \
           --resolve-s3 \
-          --image-repository $ECR_REGISTRY/tenantx-backend \
           --no-confirm-changeset \
-          --parameter-overrides Stage=prod
+          --parameter-overrides Stage=prod ImageUri=$ECR_REGISTRY/tenantx-backend:latest
 
     - name: Run integration tests
       run: |

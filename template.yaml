@@ -22,20 +22,19 @@ Parameters:
     Default: dev
     AllowedValues:
       - dev
-      - staging
-      - prod
     Description: Deployment stage
+  
+  ImageUri:
+    Type: String
+    Description: ECR Image URI for Lambda function
 
 Resources:
   TenantApiFunction:
     Type: AWS::Serverless::Function
-    Metadata:
-      DockerTag: latest
-      DockerContext: .
-      Dockerfile: Dockerfile
     Properties:
       FunctionName: !Sub tenantx-api-${Stage}
       PackageType: Image
+      ImageUri: !Ref ImageUri
       MemorySize: 1024
       Timeout: 30
       Policies:
