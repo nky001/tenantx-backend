@@ -141,6 +141,7 @@ jobs:
           --stack-name tenantx-backend-${{ github.event.repository.name }} \
           --capabilities CAPABILITY_IAM \
           --resolve-s3 \
+          --image-repository $ECR_REGISTRY/tenantx-backend \
           --no-confirm-changeset \
           --parameter-overrides Stage=prod ImageUri=$ECR_REGISTRY/tenantx-backend:latest
 
