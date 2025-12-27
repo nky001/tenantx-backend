@@ -29,6 +29,10 @@ Parameters:
 Resources:
   TenantApiFunction:
     Type: AWS::Serverless::Function
+    Metadata:
+      DockerTag: latest
+      DockerContext: .
+      Dockerfile: Dockerfile
     Properties:
       FunctionName: !Sub tenantx-api-${Stage}
       PackageType: Image
