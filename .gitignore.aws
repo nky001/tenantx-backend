@@ -1,0 +1,21 @@
+# .gitignore additions for AWS deployment
+target/
+*.jar
+*.war
+*.ear
+
+# AWS SAM
+.aws-sam/
+samconfig.toml
+
+# Docker
+*.log
+
+# Local environment
+env.json
+local.env
+
+# IDE
+.idea/
+*.iml
+.vscode/

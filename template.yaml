@@ -1,0 +1,79 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: TenantX Multi-Tenant Backend API
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 2048
+    Runtime: java17
+    Environment:
+      Variables:
+        SPRING_PROFILES_ACTIVE: aws
+        AWS_REGION: !Ref AWS::Region
+
+Parameters:
+  Stage:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+    Description: Deployment stage
+
+Resources:
+  TenantApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub tenantx-api-${Stage}
+      CodeUri: .
+      Handler: com.example.tenant.StreamLambdaHandler::handleRequest
+      MemorySize: 1024
+      Timeout: 30
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - ssm:GetParameter
+                - ssm:GetParameters
+                - ssm:GetParametersByPath
+              Resource: !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/projects/tenant/*'
+      Events:
+        ApiRoot:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+            RestApiId: !Ref TenantApi
+      Environment:
+        Variables:
+          SPRING_PROFILES_ACTIVE: aws
+          AWS_REGION: !Ref AWS::Region
+
+  TenantApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: !Sub tenantx-api-${Stage}
+      StageName: !Ref Stage
+      Cors:
+        AllowMethods: "'GET,POST,PUT,DELETE,PATCH,OPTIONS'"
+        AllowHeaders: "'Content-Type,Authorization,X-Requested-With'"
+        AllowOrigin: "'*'"
+        AllowCredentials: false
+      BinaryMediaTypes:
+        - '*/*'
+
+Outputs:
+  TenantApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub 'https://${TenantApi}.execute-api.${AWS::Region}.amazonaws.com/${Stage}/'
+    Export:
+      Name: !Sub tenantx-api-url-${Stage}
+  
+  TenantApiFunctionArn:
+    Description: Lambda Function ARN
+    Value: !GetAtt TenantApiFunction.Arn
+    Export:
+      Name: !Sub tenantx-api-function-arn-${Stage}
