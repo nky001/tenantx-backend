@@ -6,7 +6,6 @@ Globals:
   Function:
     Timeout: 30
     MemorySize: 2048
-    Runtime: java17
     Environment:
       Variables:
         SPRING_PROFILES_ACTIVE: aws
@@ -26,8 +25,8 @@ Resources:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: !Sub tenantx-api-${Stage}
-      CodeUri: .
-      Handler: com.example.tenant.StreamLambdaHandler::handleRequest
+      PackageType: Image
+      ImageUri: tenantx-backend:latest
       MemorySize: 1024
       Timeout: 30
       Policies:

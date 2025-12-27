@@ -1,11 +1,13 @@
 # TenantX Backend (Spring Boot)
 
-This backend is part of **TenantX**, a learning project that demonstrates a simple multi-tenant API using **Spring Boot**, **PostgreSQL**, and **JWT-based auth**.
+**Live API**: [https://tenantx-api.niti.life](https://tenantx-api.niti.life)
+**API Documentation**: [Swagger UI](https://tenantx-api.niti.life/swagger-ui/index.html)
 
-It’s designed to show practical backend patterns (tenant scoping, RBAC-style roles, migrations, and audit logging) without pretending to be a production SaaS.
+This backend is part of **TenantX**, a learning project that demonstrates multi-tenant API patterns using **Spring Boot**, **PostgreSQL**, and **JWT-based auth**. It's designed to show practical backend development concepts without being a production SaaS.
 
-## What this backend demonstrates
+## What This Backend Demonstrates
 
+**Learning Project Features:**
 - **Tenant scoping** via `organization_id` on tenant-owned tables
 - **Authentication** with JWT access/refresh tokens
 - **Organization roles** (ORG_ADMIN / MANAGER / MEMBER)
@@ -13,13 +15,15 @@ It’s designed to show practical backend patterns (tenant scoping, RBAC-style r
 - **Audit logs** for key actions
 - **Flyway migrations** for schema management
 
-## Tech
+## Tech Stack
 
 - Java 17
 - Spring Boot 4.0.1
 - Spring Security
 - PostgreSQL
 - Flyway
+- AWS Lambda 
+- Docker
 
 ## Run locally
 
@@ -50,22 +54,22 @@ Optional (only needed if you test email verification):
 ./mvnw spring-boot:run
 ```
 
-Backend default URL:
+Backend URLs:
 
-- http://localhost:8080
+- **Production** (for testing the deployment): https://tenantx-api.niti.life
+- **Development** (when running locally): http://localhost:8080
 
 ## Notes for open-source
 
 - This repo is intended to be safe to publish: configuration uses environment variables and example placeholders.
 - If you fork/clone it, avoid committing your local `.env`.
 
-## Roadmap (planned)
-
-- **AWS Lambda backend** (early plan): likely via **Spring Cloud Function** or **AWS Serverless Java Container**, depending on whether we want a Lambda-first handler model or to run the existing Spring MVC stack behind API Gateway.
-
 ## Links
 
-- Repo: https://github.com/nky001/tenantx-backend
+- **Frontend**: https://tenantx.niti.life
+- **API Documentation**: https://tenantx-api.niti.life/swagger-ui/index.html
+- **Portfolio**: https://niti.life
+- **GitHub**: https://github.com/nky001/tenantx-backend
 
 
 ### **Testing Strategy**
@@ -82,9 +86,11 @@ Backend default URL:
 
 ---
 
-## 📚 **API Documentation**
+## API Documentation
 
-**Interactive API Explorer**: `http://localhost:8080/swagger-ui/index.html`
+**Interactive API Explorer**:
+- **Production** (for testing): https://tenantx-api.niti.life/swagger-ui/index.html
+- **Development** (when running locally): http://localhost:8080/swagger-ui/index.html
 
 ### **Key Endpoints**
 ```
@@ -98,27 +104,17 @@ GET    /projects              # List projects (tenant-scoped)
 
 ---
 
-## 🎯 **Career Highlights**
+## Learning Outcomes
 
-This project showcases expertise in:
+This project demonstrates practical backend development skills:
 
-### **Technical Leadership**
-- **System Design**: Architected complex multi-tenant system
-- **Security Implementation**: Enterprise-grade security patterns
-- **Performance Optimization**: Database tuning and query optimization
-- **DevOps Integration**: CI/CD pipeline ready
-
-### **Industry Best Practices**
-- **Clean Architecture**: Layered architecture with clear boundaries
-- **Test-Driven Development**: Comprehensive test coverage
-- **Documentation**: Professional-grade documentation
-- **Open Source Ready**: MIT licensed, contribution-friendly
-
-### **Business Impact**
-- **Scalability**: Supports thousands of organizations
-- **Security**: Enterprise-ready authentication system
-- **Compliance**: Audit trails for regulatory requirements
-- **Maintainability**: Clean, documented, testable code
+- Multi-tenant data architecture
+- JWT authentication and authorization
+- Role-based access control
+- Database migrations with Flyway
+- RESTful API design
+- AWS Lambda deployment
+- Spring Boot best practices
 
 ---
 
@@ -141,9 +137,9 @@ This project showcases expertise in:
 
 ---
 
-## 📄 **License & Legal**
+## 📄 License & Legal
 
-**MIT License** - Open source and free for commercial use.
+**Apache License 2.0** - Open source and free for commercial use.
 
 ### **Commercial Applications**
 - SaaS platforms
