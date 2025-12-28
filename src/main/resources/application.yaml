@@ -52,6 +52,9 @@ spring:
     activate:
       on-profile: aws
   
+  main:
+    web-application-type: servlet
+  
   datasource:
     hikari:
       maximum-pool-size: 5
