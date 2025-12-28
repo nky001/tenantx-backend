@@ -22,6 +22,8 @@ Parameters:
     Default: dev
     AllowedValues:
       - dev
+      - staging
+      - prod
     Description: Deployment stage
   
   ImageUri:
