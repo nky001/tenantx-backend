@@ -78,10 +78,10 @@ Outputs:
     Description: API Gateway endpoint URL
     Value: !Sub 'https://${TenantApi}.execute-api.${AWS::Region}.amazonaws.com/${Stage}/'
     Export:
-      Name: !Sub tenantx-api-url-${Stage}
+      Name: !Sub tenantx-api-url-${Stage}-v2
   
   TenantApiFunctionArn:
     Description: Lambda Function ARN
     Value: !GetAtt TenantApiFunction.Arn
     Export:
-      Name: !Sub tenantx-api-function-arn-${Stage}
+      Name: !Sub tenantx-api-function-arn-${Stage}-v2
