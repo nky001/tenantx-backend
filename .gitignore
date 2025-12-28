@@ -50,6 +50,7 @@ Desktop.ini
 
 ### AWS ###
 .aws/
+.aws-sam/
 *.pem
 *.key
 *.p12

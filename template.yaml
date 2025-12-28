@@ -34,7 +34,7 @@ Resources:
   TenantApiFunction:
     Type: AWS::Serverless::Function
     Properties:
-      FunctionName: !Sub tenantx-api-${Stage}
+      FunctionName: !Sub tenantx-api-${Stage}-v2
       PackageType: Image
       ImageUri: !Ref ImageUri
       MemorySize: 1024

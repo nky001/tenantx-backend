@@ -138,7 +138,7 @@ jobs:
         # Deploy with SAM using the pushed image
         sam deploy \
           --template-file template.yaml \
-          --stack-name tenantx-backend-${{ github.event.repository.name }} \
+          --stack-name tenantx-backend-v2-${{ github.event.repository.name }} \
           --capabilities CAPABILITY_IAM \
           --resolve-s3 \
           --image-repository $ECR_REGISTRY/tenantx-backend \
