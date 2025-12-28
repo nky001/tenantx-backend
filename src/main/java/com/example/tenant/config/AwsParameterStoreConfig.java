@@ -28,8 +28,12 @@ public class AwsParameterStoreConfig implements ApplicationContextInitializer<Co
             return;
         }
 
+        System.out.println("=== AWS Parameter Store Config Initializing ===");
+        
         try {
             String region = environment.getProperty("aws.region", "us-east-1");
+            System.out.println("AWS Region: " + region);
+            
             SsmClient ssmClient = SsmClient.builder()
                     .region(Region.of(region))
                     .credentialsProvider(DefaultCredentialsProvider.create())
@@ -40,8 +44,11 @@ public class AwsParameterStoreConfig implements ApplicationContextInitializer<Co
 
             if (jsonConfig == null || jsonConfig.isEmpty()) {
                 System.err.println("No configuration found at: " + PARAMETER_NAME);
+                System.err.println("Using environment variables as fallback");
                 return;
             }
+
+            System.out.println("Successfully retrieved SSM parameter");
 
             ObjectMapper mapper = new ObjectMapper();
             Map<String, Object> config = mapper.readValue(
@@ -56,13 +63,32 @@ public class AwsParameterStoreConfig implements ApplicationContextInitializer<Co
                 @SuppressWarnings("unchecked")
                 Map<String, Object> db = (Map<String, Object>) dbObj;
                 if (db.get("url") != null) {
-                    parameterStoreProperties.put("spring.datasource.url", db.get("url"));
+                    String dbUrl = db.get("url").toString();
+                    if (dbUrl.startsWith("postgresql://")) {
+                        String[] parts = dbUrl.split("@");
+                        if (parts.length == 2) {
+                            String credentials = parts[0].replace("postgresql://", "");
+                            String hostAndDb = parts[1];
+                            dbUrl = "jdbc:postgresql://" + hostAndDb;
+                            String[] credParts = credentials.split(":");
+                            if (credParts.length == 2 && db.get("username") == null) {
+                                db.put("username", credParts[0]);
+                            }
+                            if (credParts.length == 2 && db.get("password") == null) {
+                                db.put("password", credParts[1]);
+                            }
+                        }
+                    }
+                    parameterStoreProperties.put("spring.datasource.url", dbUrl);
+                    System.out.println("Loaded database URL: " + dbUrl);
                 }
                 if (db.get("username") != null) {
                     parameterStoreProperties.put("spring.datasource.username", db.get("username"));
+                    System.out.println("Loaded database username: " + db.get("username"));
                 }
                 if (db.get("password") != null) {
                     parameterStoreProperties.put("spring.datasource.password", db.get("password"));
+                    System.out.println("Loaded database password: [REDACTED]");
                 }
             }
             
@@ -129,9 +155,13 @@ public class AwsParameterStoreConfig implements ApplicationContextInitializer<Co
             environment.getPropertySources().addFirst(
                 new MapPropertySource("aws-parameter-store", parameterStoreProperties)
             );
+            
+            System.out.println("=== SSM properties loaded successfully ===");
+            System.out.println("Total properties loaded: " + parameterStoreProperties.size());
 
         } catch (Exception e) {
-            System.err.println("Failed to load parameters from AWS Parameter Store: " + e.getMessage());
+            System.err.println("=== FAILED to load AWS Parameter Store configuration ===");
+            System.err.println("Error: " + e.getMessage());
             e.printStackTrace();
         }
     }
