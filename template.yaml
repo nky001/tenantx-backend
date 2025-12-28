@@ -50,6 +50,13 @@ Resources:
               Resource:
                 - !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/projects/tenant'
                 - !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/projects/tenant/*'
+            - Effect: Allow
+              Action:
+                - ecr:GetDownloadUrlForLayer
+                - ecr:BatchGetImage
+                - ecr:BatchCheckLayerAvailability
+              Resource:
+                - !Sub 'arn:aws:ecr:${AWS::Region}:${AWS::AccountId}:repository/tenantx-api'
       Events:
         ApiRoot:
           Type: Api
