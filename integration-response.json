@@ -1,0 +1,9 @@
+{
+    "statusCode": "200",
+    "responseParameters": {
+        "method.response.header.Access-Control-Allow-Origin": "'https://tenantx.niti.life'",
+        "method.response.header.Access-Control-Allow-Methods": "'GET,POST,PUT,DELETE,PATCH,OPTIONS'",
+        "method.response.header.Access-Control-Allow-Headers": "'*'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+    }
+}

@@ -89,16 +89,6 @@ public class AuthController {
         this.auditService = auditService;
     }
 
-    @RequestMapping(value = "/register", method = RequestMethod.OPTIONS)
-    public ResponseEntity<?> handleOptions() {
-        return ResponseEntity.ok()
-                .header("Access-Control-Allow-Origin", "https://tenantx.niti.life")
-                .header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, PATCH, OPTIONS")
-                .header("Access-Control-Allow-Headers", "*")
-                .header("Access-Control-Allow-Credentials", "true")
-                .build();
-    }
-
     @PostMapping("/register")
     @Operation(summary = "Register a new user", description = "Creates a new user account with email verification")
     @ApiResponse(responseCode = "200", description = "Registration successful, verification email sent")
