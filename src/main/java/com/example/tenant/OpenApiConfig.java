@@ -20,6 +20,6 @@ public class OpenApiConfig {
                         .title("TenantX API")
                         .version("1.0")
                         .description("Multi-tenant task management API"))
-                .addServersItem(new Server().url(apiBaseUrl).description("API Server"));
+                .addServersItem(new Server().url("https://tenantx-api.niti.life").description("Production API Server"));
     }
 }
