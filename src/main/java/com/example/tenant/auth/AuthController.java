@@ -37,8 +37,15 @@ import org.slf4j.LoggerFactory;
 import com.example.tenant.common.RateLimiter;
 import org.springframework.core.ParameterizedTypeReference;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+
 @RestController
 @RequestMapping("/auth")
+@Tag(name = "Authentication", description = "Authentication and user management endpoints")
 public class AuthController {
 
     private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
@@ -83,6 +90,9 @@ public class AuthController {
     }
 
     @PostMapping("/register")
+    @Operation(summary = "Register a new user", description = "Creates a new user account with email verification")
+    @ApiResponse(responseCode = "200", description = "Registration successful, verification email sent")
+    @ApiResponse(responseCode = "400", description = "Email already exists or invalid request")
     public ResponseEntity<?> register(@RequestBody RegisterRequest req) {
         User existingUser = userRepository.findByEmail(req.getEmail()).orElse(null);
         

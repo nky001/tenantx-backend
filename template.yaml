@@ -10,7 +10,7 @@ Metadata:
 
 Globals:
   Function:
-    Timeout: 30
+    Timeout: 60
     MemorySize: 2048
     Environment:
       Variables:
@@ -38,7 +38,7 @@ Resources:
       PackageType: Image
       ImageUri: !Ref ImageUri
       MemorySize: 1024
-      Timeout: 30
+      Timeout: 60
       Policies:
         - Version: '2012-10-17'
           Statement:
@@ -75,11 +75,6 @@ Resources:
     Properties:
       Name: !Sub tenantx-api-${Stage}
       StageName: !Ref Stage
-      Cors:
-        AllowMethods: "'GET,POST,PUT,DELETE,PATCH,OPTIONS'"
-        AllowHeaders: "'Content-Type,Authorization,X-Requested-With'"
-        AllowOrigin: "'*'"
-        AllowCredentials: false
       BinaryMediaTypes:
         - '*/*'
 
