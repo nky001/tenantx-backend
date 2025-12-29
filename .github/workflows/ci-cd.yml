@@ -135,11 +135,7 @@ jobs:
       env:
         ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
       run: |
-        # Delete failed stack if it exists in ROLLBACK_COMPLETE state
-        aws cloudformation delete-stack --stack-name tenantx-backend-v2-${{ github.event.repository.name }} 2>/dev/null || true
-        aws cloudformation wait stack-delete-complete --stack-name tenantx-backend-v2-${{ github.event.repository.name }} 2>/dev/null || true
-        
-        # Deploy with SAM using the pushed image
+
         sam deploy \
           --template-file template.yaml \
           --stack-name tenantx-backend-v2-${{ github.event.repository.name }} \
@@ -156,8 +152,8 @@ jobs:
 
         # Get API Gateway URL
         API_URL=$(aws cloudformation describe-stacks \
-          --stack-name tenantx-backend-${{ github.event.repository.name }} \
-          --query 'Stacks[0].Outputs[?OutputKey==`ApiGatewayUrl`].OutputValue' \
+          --stack-name tenantx-backend-v2-${{ github.event.repository.name }} \
+          --query 'Stacks[0].Outputs[?OutputKey==`TenantApiUrl`].OutputValue' \
           --output text)
 
         echo "API deployed at: $API_URL"
