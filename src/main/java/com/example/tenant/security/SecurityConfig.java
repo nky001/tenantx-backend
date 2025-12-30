@@ -28,19 +28,7 @@ public class SecurityConfig {
 
         http
             .csrf(csrf -> csrf.disable())
-            .cors(cors -> cors.configurationSource(request -> {
-                var config = new org.springframework.web.cors.CorsConfiguration();
-                config.setAllowCredentials(true);
-                config.addAllowedOrigin("https://tenantx.niti.life");
-                config.addAllowedHeader("*");
-                config.addAllowedMethod("GET");
-                config.addAllowedMethod("POST");
-                config.addAllowedMethod("PUT");
-                config.addAllowedMethod("DELETE");
-                config.addAllowedMethod("PATCH");
-                config.addAllowedMethod("OPTIONS");
-                return config;
-            }))
+            .cors(Customizer.withDefaults())
             .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .headers(headers -> headers
                 .contentTypeOptions(contentTypeOptions -> {})
