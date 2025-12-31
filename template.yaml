@@ -58,12 +58,12 @@ Resources:
               Resource:
                 - !Sub 'arn:aws:ecr:${AWS::Region}:${AWS::AccountId}:repository/tenantx-api'
       Events:
-        ApiRoot:
-          Type: Api
+        HttpApiEvent:
+          Type: HttpApi
           Properties:
             Path: /{proxy+}
             Method: ANY
-            RestApiId: !Ref TenantApi
+            ApiId: !Ref TenantApi
       Environment:
         Variables:
           SPRING_PROFILES_ACTIVE: aws
@@ -71,23 +71,33 @@ Resources:
           AWS_SSM_PARAMETER_PATH: /projects/tenant
 
   TenantApi:
-    Type: AWS::Serverless::Api
+    Type: AWS::Serverless::HttpApi
     Properties:
       Name: !Sub tenantx-api-${Stage}
       StageName: !Ref Stage
-      Cors:
-        AllowMethods: "'GET,POST,PUT,DELETE,PATCH,OPTIONS'"
-        AllowHeaders: "'Content-Type,Authorization,X-Requested-With,Accept,Origin,X-Requested-With'"
-        AllowOrigin: "'https://tenantx.niti.life'"
+      CorsConfiguration:
         AllowCredentials: true
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+          - X-Requested-With
+          - Accept
+          - Origin
+        AllowMethods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+          - PATCH
+          - OPTIONS
+        AllowOrigins:
+          - https://tenantx.niti.life
         MaxAge: 3600
-      BinaryMediaTypes:
-        - '*/*'
 
 Outputs:
   TenantApiUrl:
-    Description: API Gateway endpoint URL
-    Value: !Sub 'https://${TenantApi}.execute-api.${AWS::Region}.amazonaws.com/${Stage}/'
+    Description: HTTP API endpoint URL
+    Value: !GetAtt TenantApi.ApiEndpoint
     Export:
       Name: !Sub tenantx-api-url-${Stage}-v2
   
