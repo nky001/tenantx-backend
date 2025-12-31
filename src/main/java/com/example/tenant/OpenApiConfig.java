@@ -15,7 +15,7 @@ public class OpenApiConfig {
 
     @Bean
     public OpenAPI customOpenAPI() {
-        return new OpenAPI()
+        return new OpenAPI() 
                 .info(new Info()
                         .title("TenantX API")
                         .version("1.0")
