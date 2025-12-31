@@ -7,11 +7,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
   
-@Configuration
+@Configuration 
 public class OpenApiConfig { 
  
     @Value("${app.api.base-url}")
-    private String apiBaseUrl;
+    private String apiBaseUrl; 
 
     @Bean
     public OpenAPI customOpenAPI() {
