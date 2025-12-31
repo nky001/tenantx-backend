@@ -26,7 +26,6 @@ public class WebCorsConfig implements WebMvcConfigurer {
             .allowCredentials(true);
     }
 
-    // 🔥 THIS IS WHAT SECURITY NEEDS
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
