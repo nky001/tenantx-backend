@@ -13,8 +13,6 @@ spring:
       maximum-pool-size: ${DB_POOL_SIZE:10}
       minimum-idle: ${DB_MIN_IDLE:2}
       connection-timeout: ${DB_CONNECTION_TIMEOUT:30000}
-      # Disable prepared statement caching to avoid PostgreSQL "prepared statement already exists" errors
-      # This is important in Lambda environments where connections may be reused
       data-source-properties:
         prepareThreshold: 0
         preparedStatementCacheQueries: 0
@@ -30,6 +28,15 @@ spring:
 
   flyway:
     enabled: ${FLYWAY_ENABLED:true}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
 
 aws:
   region: ${AWS_REGION:us-east-1}
