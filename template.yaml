@@ -1,0 +1,98 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: TenantX Multi-Tenant Backend API (JAR Deployment)
+
+Metadata:
+  AWS::ServerlessRepo::Application:
+    Name: tenantx-backend
+    Description: Multi-tenant task management backend
+    Author: nky001
+
+Globals:
+  Function:
+    Timeout: 60
+    MemorySize: 2048
+    Environment:
+      Variables:
+        SPRING_PROFILES_ACTIVE: aws
+
+Parameters:
+  Stage:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+    Description: Deployment stage
+
+Resources:
+  TenantApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub tenantx-api-${Stage}-v2
+      CodeUri: .
+      Handler: com.example.tenant.StreamLambdaHandler::handleRequest
+      Runtime: java17
+      MemorySize: 1024
+      Timeout: 60
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action:
+                - ssm:GetParameter
+                - ssm:GetParameters
+                - ssm:GetParametersByPath
+              Resource:
+                - !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/projects/tenant'
+                - !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/projects/tenant/*'
+      Events:
+        HttpApiEvent:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+            ApiId: !Ref TenantApi
+      Environment:
+        Variables:
+          SPRING_PROFILES_ACTIVE: aws
+          CORS_ALLOWED_ORIGINS: https://tenantx.niti.life
+          AWS_SSM_PARAMETER_PATH: /projects/tenant
+
+  TenantApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Name: !Sub tenantx-api-${Stage}
+      StageName: !Ref Stage
+      CorsConfiguration:
+        AllowCredentials: true
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+          - X-Requested-With
+          - Accept
+          - Origin
+        AllowMethods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+          - PATCH
+          - OPTIONS
+        AllowOrigins:
+          - https://tenantx.niti.life
+        MaxAge: 3600
+
+Outputs:
+  TenantApiUrl:
+    Description: HTTP API endpoint URL
+    Value: !GetAtt TenantApi.ApiEndpoint
+    Export:
+      Name: !Sub tenantx-api-url-${Stage}-v2
+  
+  TenantApiFunctionArn:
+    Description: Lambda Function ARN
+    Value: !GetAtt TenantApiFunction.Arn
+    Export:
+      Name: !Sub tenantx-api-function-arn-${Stage}-v2

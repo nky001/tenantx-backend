@@ -1,0 +1,40 @@
+# Docker Compose for local AWS-like environment testing
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tenant-postgres
+    environment:
+      POSTGRES_DB: tenant
+      POSTGRES_USER: tenant
+      POSTGRES_PASSWORD: tenant
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tenant"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  localstack:
+    image: localstack/localstack:latest
+    container_name: tenant-localstack
+    environment:
+      SERVICES: ssm,rds,lambda,apigateway
+      DEBUG: 1
+      DATA_DIR: /tmp/localstack/data
+      LAMBDA_EXECUTOR: docker
+      DOCKER_HOST: unix:///var/run/docker.sock
+    ports:
+      - "4566:4566"
+      - "4571:4571"
+    volumes:
+      - localstack-data:/tmp/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  postgres-data:
+  localstack-data:

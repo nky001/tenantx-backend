@@ -1,0 +1,42 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    open-in-view: false
+  
+  flyway:
+    enabled: false
+  
+  main:
+    web-application-type: servlet
+
+aws:
+  region: us-east-1
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-for-unit-tests-only-minimum-256-bits-required
+    expiration: 3600000
+    refresh-expiration: 86400000
+  
+  email:
+    from: test@example.com
+    sendgrid-api-key: test-sendgrid-key
+    frontend-url: http://localhost:3000
+  
+  oauth2:
+    google:
+      client-id: test-google-client-id
+    github:
+      client-id: test-github-client-id
+      client-secret: test-github-client-secret
+  
+  cors:
+    allowed-origins: http://localhost:3000

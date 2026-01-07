@@ -1,0 +1,20 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Build started on $(date)"
+      - echo "Building JAR file..."
+      - mvn clean package -DskipTests
+  
+  post_build:
+    commands:
+      - echo "Build completed on $(date)"
+      - echo "JAR file created successfully"
+      - echo "Deploying with SAM..."
+      - sam deploy --template-file template.yaml --stack-name tenantx-backend-$STAGE --capabilities CAPABILITY_IAM --parameter-overrides Stage=$STAGE --no-fail-on-empty-changeset 2>&1 | sed -E 's/[0-9]{12}/************/g; s/arn:aws:[^:]+:[^:]+:[0-9]{12}:/arn:aws:***:***:************:/g'
+
+artifacts:
+  files:
+    - target/tenant-0.0.1-SNAPSHOT-aws.jar
+    - template.yaml
